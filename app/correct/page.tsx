@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import Header from "@/components/Header";
 import { Footer, TypeBadge } from "@/components/Bits";
 import { L1_OPTIONS, LEVELS } from "@/lib/ui";
@@ -54,6 +55,16 @@ export default function CorrectPage() {
           <strong className="text-mint">② 진도 화이트리스트로 검증·재생성</strong>한 뒤,{" "}
           <strong className="text-hangeul-dk">③ 문화맥락</strong>까지 연결합니다.
         </p>
+        <div className="visual-shell mt-6">
+          <Image
+            src="/hangeullo-visuals/pipeline-guardrail-text-v2.png"
+            alt="교정 후보를 진도 어휘 화이트리스트로 검증하고 통과할 때까지 재생성하는 한글로 파이프라인"
+            width={1672}
+            height={941}
+            sizes="(min-width: 768px) 768px, 100vw"
+            className="visual-media"
+          />
+        </div>
 
         {/* 컨트롤 */}
         <div className="card p-5 mt-6">

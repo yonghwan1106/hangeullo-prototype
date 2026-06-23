@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useState, useEffect, useCallback } from "react";
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import Header from "@/components/Header";
 import { Footer } from "@/components/Bits";
@@ -37,36 +38,51 @@ function CultureInner() {
   // 교정 화면에서 ?card=&l1= 로 진입 시 자동 열기
   useEffect(() => {
     const c = sp.get("card");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (c) open(c, sp.get("l1") || "en");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
     <main className="flex-1 max-w-5xl mx-auto w-full px-5 py-10">
-      <p className="text-xs font-bold tracking-[0.2em] text-gold-dk mb-2">CULTURAL CONTEXT</p>
-      <h1 className="text-3xl sm:text-4xl font-extrabold text-hangeul-dk">문화맥락 카드</h1>
-      <p className="text-sub mt-2 leading-relaxed">
-        "문법은 맞는데 왜 어색하지?"의 답은 풍속·예절 같은 <strong>문화 맥락</strong>에 있을 때가 많습니다. 한국민속대백과 근거로
-        모국어로 설명하고, krdict 다국어 단어카드를 <span className="em-mint">실시간 조회</span>합니다.
-      </p>
+      <div className="intro-visual-grid">
+        <div>
+          <p className="text-xs font-bold tracking-[0.2em] text-gold-dk mb-2">CULTURAL CONTEXT</p>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-hangeul-dk">문화맥락 카드</h1>
+          <p className="text-sub mt-2 leading-relaxed">
+            &quot;문법은 맞는데 왜 어색하지?&quot;의 답은 풍속·예절 같은 <strong>문화 맥락</strong>에 있을 때가 많습니다. 한국민속대백과 근거로
+            모국어로 설명하고, krdict 다국어 단어카드를 <span className="em-mint">실시간 조회</span>합니다.
+          </p>
 
-      {/* L1 선택 */}
-      <div className="mt-5 flex items-center gap-2 flex-wrap">
-        <span className="text-sm font-bold text-sub">설명 언어</span>
-        <select
-          value={l1}
-          onChange={(e) => {
-            setL1(e.target.value);
-            if (activeId) open(activeId, e.target.value);
-          }}
-          className="border border-line2 rounded-lg px-3 py-1.5 bg-white font-semibold text-sm"
-        >
-          {L1_OPTIONS.map((o) => (
-            <option key={o.code} value={o.code}>
-              {o.flag} {o.name}
-            </option>
-          ))}
-        </select>
+          {/* L1 선택 */}
+          <div className="mt-5 flex items-center gap-2 flex-wrap">
+            <span className="text-sm font-bold text-sub">설명 언어</span>
+            <select
+              value={l1}
+              onChange={(e) => {
+                setL1(e.target.value);
+                if (activeId) open(activeId, e.target.value);
+              }}
+              className="border border-line2 rounded-lg px-3 py-1.5 bg-white font-semibold text-sm"
+            >
+              {L1_OPTIONS.map((o) => (
+                <option key={o.code} value={o.code}>
+                  {o.flag} {o.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+        <div className="visual-shell intro-visual aspect-[4/3]">
+          <Image
+            src="/hangeullo-visuals/culture-context-cards-text-v2.png"
+            alt="한국 문화 소재, 출처 근거, 다국어 단어카드가 현대적인 학습 카드로 정리된 문화맥락 화면"
+            width={1448}
+            height={1086}
+            sizes="(min-width: 1024px) 380px, 100vw"
+            className="visual-media"
+          />
+        </div>
       </div>
 
       {/* 갤러리 */}

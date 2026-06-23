@@ -101,6 +101,48 @@ body {
   border-color: var(--color-hangeul);
 }
 
+/* 생성 이미지 프레임 */
+.visual-shell {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(199, 206, 219, 0.9);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow-soft);
+}
+.visual-media {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.hero-visual {
+  border-radius: 22px;
+  box-shadow: var(--shadow-lift);
+}
+.intro-visual-grid {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+.intro-visual {
+  width: 100%;
+  max-width: 520px;
+}
+@media (min-width: 1024px) {
+  .intro-visual-grid {
+    grid-template-columns: minmax(0, 1fr) 380px;
+  }
+  .intro-visual {
+    max-width: 380px;
+    justify-self: end;
+  }
+}
+@media (max-width: 1023px) {
+  .intro-visual-grid .visual-shell {
+    max-width: 520px;
+  }
+}
+
 /* 히어로 그리드 패턴 (데이터 정밀 모티프) */
 .grid-pattern {
   background-image:

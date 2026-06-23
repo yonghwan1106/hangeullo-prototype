@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import Header from "@/components/Header";
 import { Footer, Stat } from "@/components/Bits";
 import { VOCAB_LEVELS } from "@/lib/data/vocabWhitelist";
@@ -45,57 +46,63 @@ export default function Home() {
         <section className="relative overflow-hidden">
           <div className="absolute inset-0 grid-pattern" aria-hidden />
           <div
-            className="blob"
-            style={{ width: 340, height: 340, background: "rgba(31,78,140,.20)", top: -80, right: "6%" }}
-            aria-hidden
-          />
-          <div
-            className="blob"
-            style={{ width: 280, height: 280, background: "rgba(184,134,43,.16)", top: 140, left: -60, animationDelay: "-5s" }}
-            aria-hidden
-          />
-          <div
             className="watermark absolute top-6 right-2 text-[150px] leading-none hidden lg:block select-none"
             aria-hidden
           >
             한글
           </div>
 
-          <div className="relative max-w-6xl mx-auto px-5 pt-16 pb-12">
-            <div className="flex flex-wrap gap-2 mb-5">
-              <span className="text-xs font-bold tracking-wider text-white bg-hangeul px-3 py-1 rounded-full shadow-sm">
-                아이디어 부문
-              </span>
-              <span className="text-xs font-bold tracking-wider text-white bg-gold-dk px-3 py-1 rounded-full shadow-sm">
-                작동 프로토타입
-              </span>
-              <span className="text-xs font-bold tracking-wider text-mint bg-mint-lt border border-mint/30 px-3 py-1 rounded-full">
-                ● Claude · krdict 실연동
-              </span>
-            </div>
-            <h1 className="text-6xl sm:text-7xl font-extrabold tracking-tight leading-[0.95] text-gradient">한글로</h1>
-            <p className="text-gold-dk font-bold tracking-[0.28em] mt-3">HANGEULLO</p>
-            <p className="mt-6 text-lg sm:text-xl font-semibold text-ink max-w-3xl leading-relaxed">
-              세종학당 교재에 맞춰 교정하고 한국문화 맥락까지 모국어로 설명하는
-              <br className="hidden sm:block" /> 외국인 한국어 학습자 전용{" "}
-              <span className="text-hangeul">오류교정·문화맥락 AI 튜터</span>
-            </p>
-            <div className="mt-6 card border-l-4 border-l-gold px-5 py-4 max-w-3xl text-[15px] leading-relaxed backdrop-blur-sm bg-white/70">
-              국립국어원 <span className="em-gold">학습자 오류 말뭉치 73,728표본</span>을 <em>교정의 정답신호</em>로, 세종학당 교재
-              어휘를 <em>난이도 화이트리스트</em>로 삼아 학습자가 직접 쓴 한국어를 <strong>'지금 배우는 진도에 맞춰'</strong> 고쳐
-              주는 — <span className="em-mint">데이터가 없으면 성립하지 않는</span> 한국어 산출 교정 서비스.
-            </div>
+          <div className="relative max-w-6xl mx-auto px-5 pt-12 pb-12 lg:pt-16">
+            <div className="grid lg:grid-cols-[minmax(0,1.02fr)_minmax(360px,0.98fr)] gap-8 lg:gap-10 items-center">
+              <div>
+                <div className="flex flex-wrap gap-2 mb-5">
+                  <span className="text-xs font-bold tracking-wider text-white bg-hangeul px-3 py-1 rounded-full shadow-sm">
+                    아이디어 부문
+                  </span>
+                  <span className="text-xs font-bold tracking-wider text-white bg-gold-dk px-3 py-1 rounded-full shadow-sm">
+                    작동 프로토타입
+                  </span>
+                  <span className="text-xs font-bold tracking-wider text-mint bg-mint-lt border border-mint/30 px-3 py-1 rounded-full">
+                    ● Claude · krdict 실연동
+                  </span>
+                </div>
+                <h1 className="text-6xl sm:text-7xl font-extrabold tracking-tight leading-[0.95] text-gradient">한글로</h1>
+                <p className="text-gold-dk font-bold tracking-[0.28em] mt-3">HANGEULLO</p>
+                <p className="mt-6 text-lg sm:text-xl font-semibold text-ink max-w-3xl leading-relaxed">
+                  세종학당 교재에 맞춰 교정하고 한국문화 맥락까지 모국어로 설명하는
+                  <br className="hidden sm:block" /> 외국인 한국어 학습자 전용{" "}
+                  <span className="text-hangeul">오류교정·문화맥락 AI 튜터</span>
+                </p>
+                <div className="mt-6 card border-l-4 border-l-gold px-5 py-4 max-w-3xl text-[15px] leading-relaxed backdrop-blur-sm bg-white/70">
+                  국립국어원 <span className="em-gold">학습자 오류 말뭉치 73,728표본</span>을 <em>교정의 정답신호</em>로, 세종학당 교재
+                  어휘를 <em>난이도 화이트리스트</em>로 삼아 학습자가 직접 쓴 한국어를 <strong>&apos;지금 배우는 진도에 맞춰&apos;</strong> 고쳐
+                  주는 — <span className="em-mint">데이터가 없으면 성립하지 않는</span> 한국어 산출 교정 서비스.
+                </div>
 
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link href="/correct" className="btn-primary inline-flex items-center gap-2 font-bold px-6 py-3 rounded-xl">
-                ✍️ 작문 교정 체험하기
-              </Link>
-              <Link
-                href="/teacher"
-                className="btn-ghost inline-flex items-center gap-2 text-hangeul-dk font-bold px-6 py-3 rounded-xl"
-              >
-                📊 교원 대시보드 보기
-              </Link>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <Link href="/correct" className="btn-primary inline-flex items-center gap-2 font-bold px-6 py-3 rounded-xl">
+                    ✍️ 작문 교정 체험하기
+                  </Link>
+                  <Link
+                    href="/teacher"
+                    className="btn-ghost inline-flex items-center gap-2 text-hangeul-dk font-bold px-6 py-3 rounded-xl"
+                  >
+                    📊 교원 대시보드 보기
+                  </Link>
+                </div>
+              </div>
+
+              <div className="visual-shell hero-visual">
+                <Image
+                  src="/hangeullo-visuals/hero-ai-tutor-text-v2.png"
+                  alt="학습자 작문, 오류 말뭉치, 세종 어휘 화이트리스트, 문화맥락 데이터가 AI 튜터 화면으로 연결되는 한글로 제품 장면"
+                  width={1586}
+                  height={992}
+                  priority
+                  sizes="(min-width: 1024px) 48vw, 100vw"
+                  className="visual-media"
+                />
+              </div>
             </div>
           </div>
         </section>
@@ -119,6 +126,16 @@ export default function Home() {
               핵심은 ②의 <strong className="text-mint">화이트리스트 사후검증·재생성 가드레일</strong> — 「생성 → 형태소 대조 → 위반 시
               재생성」이 결정론적으로 작동합니다.
             </p>
+            <div className="visual-shell mt-8">
+              <Image
+                src="/hangeullo-visuals/pipeline-guardrail-text-v2.png"
+                alt="오류 진단, 화이트리스트 가드레일, 문화맥락 카드로 이어지는 한글로 3단 AI 파이프라인"
+                width={1672}
+                height={941}
+                sizes="(min-width: 1024px) 1024px, 100vw"
+                className="visual-media"
+              />
+            </div>
             <div className="grid md:grid-cols-3 gap-4 mt-8">
               {PIPELINE.map((p) => {
                 const c = toneClasses(p.tone);
