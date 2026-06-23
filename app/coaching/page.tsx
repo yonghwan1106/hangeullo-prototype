@@ -13,7 +13,8 @@ export default function CoachingPage() {
     <>
       <Header />
       <main className="flex-1 max-w-4xl mx-auto w-full px-5 py-10">
-        <h1 className="text-3xl font-extrabold text-hangeul-dk">L1별 빈발오류 선제 코칭</h1>
+        <p className="text-xs font-bold tracking-[0.2em] text-gold-dk mb-2">L1 COACHING</p>
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-hangeul-dk">L1별 빈발오류 선제 코칭</h1>
         <p className="text-sub mt-2 leading-relaxed">
           학습자 오류 말뭉치를 모국어(L1)별로 집계하면, 같은 실수를 하기 전에 미리 알려줄 수 있습니다. 모국어마다 자주 틀리는
           패턴은 <strong>모국어 간섭(L1 transfer)</strong>에서 비롯됩니다.

@@ -12,7 +12,8 @@ export default function TeacherPage() {
     <>
       <Header />
       <main className="flex-1 max-w-5xl mx-auto w-full px-5 py-10">
-        <h1 className="text-3xl font-extrabold text-hangeul-dk">교원 대시보드</h1>
+        <p className="text-xs font-bold tracking-[0.2em] text-gold-dk mb-2">TEACHER DASHBOARD</p>
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-hangeul-dk">교원 대시보드</h1>
         <p className="text-sub mt-2 leading-relaxed">
           현지 교원이 반 학생들의 작문을 한꺼번에 올리면, 오류 유형을 자동 집계해 <strong>데이터 기반 수업 설계</strong>를 돕습니다.
           작문 첨삭 부담을 줄이고, 반의 공통 약점을 한눈에 봅니다.

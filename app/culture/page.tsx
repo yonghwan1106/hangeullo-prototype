@@ -43,7 +43,8 @@ function CultureInner() {
 
   return (
     <main className="flex-1 max-w-5xl mx-auto w-full px-5 py-10">
-      <h1 className="text-3xl font-extrabold text-hangeul-dk">문화맥락 카드</h1>
+      <p className="text-xs font-bold tracking-[0.2em] text-gold-dk mb-2">CULTURAL CONTEXT</p>
+      <h1 className="text-3xl sm:text-4xl font-extrabold text-hangeul-dk">문화맥락 카드</h1>
       <p className="text-sub mt-2 leading-relaxed">
         "문법은 맞는데 왜 어색하지?"의 답은 풍속·예절 같은 <strong>문화 맥락</strong>에 있을 때가 많습니다. 한국민속대백과 근거로
         모국어로 설명하고, krdict 다국어 단어카드를 <span className="em-mint">실시간 조회</span>합니다.
@@ -74,8 +75,8 @@ function CultureInner() {
           <button
             key={c.id}
             onClick={() => open(c.id, l1)}
-            className={`card p-4 text-left hover:shadow-md transition-all ${
-              activeId === c.id ? "border-hangeul ring-2 ring-hangeul/30" : "hover:border-line2"
+            className={`card card-hover p-4 text-left ${
+              activeId === c.id ? "border-hangeul ring-2 ring-hangeul/30" : ""
             }`}
           >
             <div className="text-[13px] font-bold text-hangeul-dk leading-snug">{c.title}</div>

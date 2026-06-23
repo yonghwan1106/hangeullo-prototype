@@ -31,9 +31,9 @@ const PIPELINE = [
 ];
 
 function toneClasses(t: string) {
-  if (t === "gold") return { bd: "border-t-gold", bg: "bg-gold-lt", tx: "text-gold-dk" };
-  if (t === "mint") return { bd: "border-t-mint", bg: "bg-mint-lt", tx: "text-mint" };
-  return { bd: "border-t-hangeul", bg: "bg-hangeul-lt", tx: "text-hangeul-dk" };
+  if (t === "gold") return { bd: "border-t-gold", bg: "bg-gold-lt", tx: "text-gold-dk", ring: "ring-gold/30" };
+  if (t === "mint") return { bd: "border-t-mint", bg: "bg-mint-lt", tx: "text-mint", ring: "ring-mint/30" };
+  return { bd: "border-t-hangeul", bg: "bg-hangeul-lt", tx: "text-hangeul-dk", ring: "ring-hangeul/30" };
 }
 
 export default function Home() {
@@ -42,42 +42,66 @@ export default function Home() {
       <Header />
       <main className="flex-1">
         {/* 히어로 */}
-        <section className="max-w-6xl mx-auto px-5 pt-14 pb-10">
-          <div className="flex flex-wrap gap-2 mb-4">
-            <span className="text-xs font-bold tracking-wider text-white bg-hangeul px-3 py-1 rounded">아이디어 부문</span>
-            <span className="text-xs font-bold tracking-wider text-white bg-gold-dk px-3 py-1 rounded">작동 프로토타입</span>
-          </div>
-          <h1 className="text-5xl sm:text-6xl font-extrabold text-hangeul-dk tracking-tight leading-none">한글로</h1>
-          <p className="text-gold-dk font-bold tracking-[0.25em] mt-2">HANGEULLO</p>
-          <p className="mt-5 text-lg sm:text-xl font-semibold text-ink max-w-3xl leading-relaxed">
-            세종학당 교재에 맞춰 교정하고 한국문화 맥락까지 모국어로 설명하는
-            <br className="hidden sm:block" /> 외국인 한국어 학습자 전용{" "}
-            <span className="text-hangeul">오류교정·문화맥락 AI 튜터</span>
-          </p>
-          <div className="mt-6 card border-l-4 border-l-gold bg-gold-lt px-5 py-4 max-w-3xl text-[15px] leading-relaxed">
-            국립국어원 <span className="em-gold">학습자 오류 말뭉치 73,728표본</span>을 <em>교정의 정답신호</em>로, 세종학당 교재
-            어휘를 <em>난이도 화이트리스트</em>로 삼아 학습자가 직접 쓴 한국어를 <strong>'지금 배우는 진도에 맞춰'</strong> 고쳐
-            주는 — <span className="em-mint">데이터가 없으면 성립하지 않는</span> 한국어 산출 교정 서비스.
+        <section className="relative overflow-hidden">
+          <div className="absolute inset-0 grid-pattern" aria-hidden />
+          <div
+            className="blob"
+            style={{ width: 340, height: 340, background: "rgba(31,78,140,.20)", top: -80, right: "6%" }}
+            aria-hidden
+          />
+          <div
+            className="blob"
+            style={{ width: 280, height: 280, background: "rgba(184,134,43,.16)", top: 140, left: -60, animationDelay: "-5s" }}
+            aria-hidden
+          />
+          <div
+            className="watermark absolute top-6 right-2 text-[150px] leading-none hidden lg:block select-none"
+            aria-hidden
+          >
+            한글
           </div>
 
-          <div className="mt-7 flex flex-wrap gap-3">
-            <Link
-              href="/correct"
-              className="inline-flex items-center gap-2 bg-hangeul text-white font-bold px-6 py-3 rounded-xl hover:bg-hangeul-dk transition-colors shadow-sm"
-            >
-              ✍️ 작문 교정 체험하기
-            </Link>
-            <Link
-              href="/teacher"
-              className="inline-flex items-center gap-2 bg-white border border-line2 text-hangeul-dk font-bold px-6 py-3 rounded-xl hover:bg-bgsoft transition-colors"
-            >
-              📊 교원 대시보드 보기
-            </Link>
+          <div className="relative max-w-6xl mx-auto px-5 pt-16 pb-12">
+            <div className="flex flex-wrap gap-2 mb-5">
+              <span className="text-xs font-bold tracking-wider text-white bg-hangeul px-3 py-1 rounded-full shadow-sm">
+                아이디어 부문
+              </span>
+              <span className="text-xs font-bold tracking-wider text-white bg-gold-dk px-3 py-1 rounded-full shadow-sm">
+                작동 프로토타입
+              </span>
+              <span className="text-xs font-bold tracking-wider text-mint bg-mint-lt border border-mint/30 px-3 py-1 rounded-full">
+                ● Claude · krdict 실연동
+              </span>
+            </div>
+            <h1 className="text-6xl sm:text-7xl font-extrabold tracking-tight leading-[0.95] text-gradient">한글로</h1>
+            <p className="text-gold-dk font-bold tracking-[0.28em] mt-3">HANGEULLO</p>
+            <p className="mt-6 text-lg sm:text-xl font-semibold text-ink max-w-3xl leading-relaxed">
+              세종학당 교재에 맞춰 교정하고 한국문화 맥락까지 모국어로 설명하는
+              <br className="hidden sm:block" /> 외국인 한국어 학습자 전용{" "}
+              <span className="text-hangeul">오류교정·문화맥락 AI 튜터</span>
+            </p>
+            <div className="mt-6 card border-l-4 border-l-gold px-5 py-4 max-w-3xl text-[15px] leading-relaxed backdrop-blur-sm bg-white/70">
+              국립국어원 <span className="em-gold">학습자 오류 말뭉치 73,728표본</span>을 <em>교정의 정답신호</em>로, 세종학당 교재
+              어휘를 <em>난이도 화이트리스트</em>로 삼아 학습자가 직접 쓴 한국어를 <strong>'지금 배우는 진도에 맞춰'</strong> 고쳐
+              주는 — <span className="em-mint">데이터가 없으면 성립하지 않는</span> 한국어 산출 교정 서비스.
+            </div>
+
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href="/correct" className="btn-primary inline-flex items-center gap-2 font-bold px-6 py-3 rounded-xl">
+                ✍️ 작문 교정 체험하기
+              </Link>
+              <Link
+                href="/teacher"
+                className="btn-ghost inline-flex items-center gap-2 text-hangeul-dk font-bold px-6 py-3 rounded-xl"
+              >
+                📊 교원 대시보드 보기
+              </Link>
+            </div>
           </div>
         </section>
 
         {/* 통계 */}
-        <section className="max-w-6xl mx-auto px-5 pb-10">
+        <section className="max-w-6xl mx-auto px-5 pb-12 -mt-2">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <Stat n="256개소" label="세종학당 (88개국·2024) — 즉시 글로벌 채널" tone="blue" />
             <Stat n="73,728" label="학습자 오류 주석 말뭉치 표본 (정답신호)" tone="gold" />
@@ -87,22 +111,27 @@ export default function Home() {
         </section>
 
         {/* 3단 파이프라인 */}
-        <section className="bg-bgsoft border-y border-line">
-          <div className="max-w-6xl mx-auto px-5 py-12">
-            <h2 className="text-2xl font-extrabold text-hangeul-dk">3단 AI 파이프라인</h2>
-            <p className="text-sub mt-1">
+        <section className="relative bg-paper/60 border-y border-line">
+          <div className="max-w-6xl mx-auto px-5 py-14">
+            <p className="text-xs font-bold tracking-[0.2em] text-gold-dk mb-2">HOW IT WORKS</p>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-hangeul-dk">3단 AI 파이프라인</h2>
+            <p className="text-sub mt-2 max-w-3xl">
               핵심은 ②의 <strong className="text-mint">화이트리스트 사후검증·재생성 가드레일</strong> — 「생성 → 형태소 대조 → 위반 시
               재생성」이 결정론적으로 작동합니다.
             </p>
-            <div className="grid md:grid-cols-3 gap-4 mt-7">
+            <div className="grid md:grid-cols-3 gap-4 mt-8">
               {PIPELINE.map((p) => {
                 const c = toneClasses(p.tone);
                 return (
-                  <div key={p.n} className={`card border-t-4 ${c.bd} p-5`}>
-                    <div className={`text-3xl font-extrabold ${c.tx}`}>{p.n}</div>
-                    <h3 className={`text-lg font-bold mt-1 ${c.tx}`}>{p.title}</h3>
+                  <div key={p.n} className={`card card-hover border-t-4 ${c.bd} p-6`}>
+                    <div
+                      className={`w-11 h-11 rounded-xl ${c.bg} ${c.tx} flex items-center justify-center text-xl font-extrabold ring-1 ${c.ring}`}
+                    >
+                      {p.n}
+                    </div>
+                    <h3 className={`text-lg font-bold mt-3 ${c.tx}`}>{p.title}</h3>
                     <p className="text-sm text-ink mt-2 leading-relaxed">{p.body}</p>
-                    <div className={`mt-3 inline-block text-[11px] font-semibold px-2.5 py-1 rounded-full ${c.bg} ${c.tx}`}>
+                    <div className={`mt-4 inline-block text-[11px] font-semibold px-2.5 py-1 rounded-full ${c.bg} ${c.tx}`}>
                       {p.tag}
                     </div>
                   </div>
@@ -113,8 +142,9 @@ export default function Home() {
         </section>
 
         {/* 기능 진입 */}
-        <section className="max-w-6xl mx-auto px-5 py-12">
-          <h2 className="text-2xl font-extrabold text-hangeul-dk mb-6">무엇을 할 수 있나요</h2>
+        <section className="max-w-6xl mx-auto px-5 py-14">
+          <p className="text-xs font-bold tracking-[0.2em] text-gold-dk mb-2">FEATURES</p>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-hangeul-dk mb-7">무엇을 할 수 있나요</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <FeatureLink href="/correct" emoji="✍️" title="작문 교정" desc="문장을 입력하면 진도 범위 안에서 교정 + 가드레일 재생성 과정을 실시간으로" />
             <FeatureLink href="/coaching" emoji="🌏" title="L1별 빈발오류 코칭" desc="모국어별로 자주 틀리는 패턴을 데이터에서 선제 안내 (6개 언어)" />
@@ -130,10 +160,13 @@ export default function Home() {
 
 function FeatureLink({ href, emoji, title, desc }: { href: string; emoji: string; title: string; desc: string }) {
   return (
-    <Link href={href} className="card p-5 hover:shadow-md hover:border-line2 transition-all group">
+    <Link href={href} className="card card-hover p-5 group">
       <div className="text-3xl">{emoji}</div>
-      <h3 className="text-lg font-bold text-hangeul-dk mt-2 group-hover:text-hangeul">{title}</h3>
+      <h3 className="text-lg font-bold text-hangeul-dk mt-3 group-hover:text-hangeul transition-colors">{title}</h3>
       <p className="text-sm text-sub mt-1.5 leading-relaxed">{desc}</p>
+      <span className="inline-block mt-3 text-[13px] font-bold text-hangeul opacity-0 group-hover:opacity-100 transition-opacity">
+        열기 →
+      </span>
     </Link>
   );
 }

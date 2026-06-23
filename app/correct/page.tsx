@@ -47,7 +47,8 @@ export default function CorrectPage() {
     <>
       <Header />
       <main className="flex-1 max-w-4xl mx-auto w-full px-5 py-10">
-        <h1 className="text-3xl font-extrabold text-hangeul-dk">작문 교정</h1>
+        <p className="text-xs font-bold tracking-[0.2em] text-gold-dk mb-2">WRITING CORRECTION</p>
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-hangeul-dk">작문 교정</h1>
         <p className="text-sub mt-2 leading-relaxed">
           학습자가 쓴 문장을 <strong className="text-gold-dk">① 모국어별 빈발오류로 진단·교정</strong>하고,{" "}
           <strong className="text-mint">② 진도 화이트리스트로 검증·재생성</strong>한 뒤,{" "}
@@ -99,7 +100,7 @@ export default function CorrectPage() {
                     setLevel(s.level);
                     setText(s.input);
                   }}
-                  className="text-left text-[13px] bg-bgsoft hover:bg-hangeul-lt border border-line rounded-lg px-3 py-1.5 transition-colors"
+                  className="chip text-left text-[13px] rounded-lg px-3 py-1.5"
                   title={`${s.persona} · ${s.topic}`}
                 >
                   “{s.input}”
@@ -119,7 +120,7 @@ export default function CorrectPage() {
           <button
             onClick={run}
             disabled={loading || !text.trim()}
-            className="mt-3 bg-hangeul text-white font-bold px-6 py-2.5 rounded-xl hover:bg-hangeul-dk transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="mt-3 btn-primary font-bold px-6 py-2.5 rounded-xl disabled:opacity-40 disabled:cursor-not-allowed disabled:shadow-none"
           >
             {loading ? "교정 중…" : "교정받기"}
           </button>
@@ -218,7 +219,7 @@ function ResultView({ result, l1 }: { result: CorrectionResult; l1: string }) {
           </p>
           <Link
             href={`/culture?card=${result.culturalTriggerId}&l1=${l1}`}
-            className="inline-block mt-3 bg-hangeul text-white text-sm font-bold px-4 py-2 rounded-lg hover:bg-hangeul-dk transition-colors"
+            className="btn-primary inline-block mt-3 text-sm font-bold px-4 py-2 rounded-lg"
           >
             🎎 문화맥락 카드 보기 →
           </Link>
