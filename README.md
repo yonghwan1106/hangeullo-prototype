@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 한글로 (Hangeullo)
 
-## Getting Started
+> **외국인 한국어 학습자 오류교정·문화맥락 AI 튜터**
+> 제4회 문화체육관광 인공지능·데이터 활용 공모전 (아이디어 부문) — 기획서를 실제 동작으로 구현한 **작동 프로토타입**
+> 응모자: 박용환 (단독)
 
-First, run the development server:
+세종학당 교재에 맞춰 교정하고 한국문화 맥락까지 모국어로 설명하는, 학습자가 직접 쓴 한국어를 **"지금 배우는 진도에 맞춰"** 고쳐 주는 서비스. 국립국어원 학습자 오류 말뭉치(73,728표본)를 *교정의 정답신호*로, 세종학당 교재 어휘를 *난이도 화이트리스트*로 삼는다 — **데이터가 없으면 성립하지 않는** 한국어 산출 교정 서비스.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## 3단 AI 파이프라인
+
+| 단계 | 기능 | 엔진 / 데이터 |
+|---|---|---|
+| **①** | 오류 진단·교정 | Claude + 모국어(L1)별 빈발오류 few-shot (오류 말뭉치 73,728표본 기반) |
+| **②** | **화이트리스트 가드레일** | 형태소 대조 → 진도 밖 어휘 발견 시 **재생성**(rejection sampling). **결정론적·재현 가능** |
+| **③** | 문화맥락 카드 | 한국민속대백과 근거 모국어 설명 + **krdict OpenAPI 다국어 단어카드 실호출** |
+
+핵심 차별화는 ② — Claude의 교정 결과를 진도 어휘(`lib/whitelist.ts`)로 **사후 검증**하고, 위반 어휘를 금지한 채 재생성해 *미학습 어휘 노출률*을 직접 통제한다. 이 판정은 LLM이 아니라 결정론적 형태소 대조(`lib/morph.ts`)가 수행한다.
+
+## 화면
+
+- `/` — 홈 (개요·파이프라인)
+- `/correct` — **작문 교정** (3단 파이프라인 실시간 시각화)
+- `/coaching` — L1별 빈발오류 선제 코칭 (6개 언어)
+- `/culture` — 문화맥락 카드 + krdict 다국어 단어카드
+- `/teacher` — 교원 대시보드 (반별 오류 유형 자동 집계)
+
+## 기술 스택
+
+Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Claude API(fetch 직접 호출) · 한국어기초사전(krdict) OpenAPI
+
+## 환경 변수
+
+`.env.local` (로컬) 또는 Vercel 프로젝트 환경 변수에 설정:
+
+```
+ANTHROPIC_API_KEY=sk-ant-...        # Claude 실연동 (필수 — 본 데모는 실연동 전용)
+KRDICT_API_KEY=...                  # 한국어기초사전 OpenAPI 키 (다국어 단어카드)
+ANTHROPIC_MODEL=claude-sonnet-4-6   # (선택) 기본값 claude-sonnet-4-6
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 로컬 실행
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev      # http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+코어 로직 검증(형태소 가드레일 + krdict 실호출):
 
-## Learn More
+```bash
+KRDICT_API_KEY=... npx tsx scripts/test-core.ts
+```
 
-To learn more about Next.js, take a look at the following resources:
+## 데이터 출처
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **국립국어원** — 한국어 학습자 오류 주석 말뭉치 / 한국어기초사전(krdict) / 표준국어대사전 / 교수학습샘터
+- **세종학당재단** — 교재 어휘 · 국가별 수강생 현황
+- **국립민속박물관** — 한국민속대백과사전(AI 학습데이터 QA)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+> `lib/data/`의 도메인 시드(L1별 빈발오류·등급별 어휘 화이트리스트·문화맥락 카드·데모 시나리오)는 위 공개 데이터의 주석 체계·등급 어휘에 근거해 구성한 프로토타입용 시드입니다. krdict 다국어 뜻풀이는 실 OpenAPI를 실시간 호출합니다.
